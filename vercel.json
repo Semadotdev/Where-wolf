@@ -3,25 +3,23 @@
   "services": {
     "server": {
       "root": "packages/server",
-      "runtime": "node"
+      "framework": "node",
+      "entrypoint": "src/serverless.ts",
+      "functions": {
+        "**/*.ts": { "maxDuration": 300 }
+      }
     },
     "web": {
       "root": "packages/web",
-      "framework": "vite"
+      "framework": "vite",
+      "rewrites": [
+        { "source": "/(.*)", "destination": "/index.html" }
+      ]
     }
   },
   "rewrites": [
-    {
-      "source": "/api/(.*)",
-      "destination": {
-        "service": "server"
-      }
-    },
-    {
-      "source": "/(.*)",
-      "destination": {
-        "service": "web"
-      }
-    }
+    { "source": "/ws", "destination": { "service": "server" } },
+    { "source": "/health", "destination": { "service": "server" } },
+    { "source": "/(.*)", "destination": { "service": "web" } }
   ]
 }

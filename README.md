@@ -20,7 +20,7 @@ Then open `http://localhost:5173` (Vite proxies `/ws` to the server on port 3001
 
 ## Deploying to Vercel
 
-Import the repo as a **single project** with Root Directory `.` (do not split into Services or separate projects). `vercel.json` builds the web app into `packages/web/dist`, serves it statically, and routes `/ws` and `/health` to the `api/ws.ts` Node Function using Fluid compute WebSockets.
+Import the repo as a **single Vercel project**. `vercel.json` defines two Services: `web` (Vite app in `packages/web`) mounted at `/`, and `server` (Node WebSocket server exported from `packages/server/src/serverless.ts`) routed at `/ws` and `/health` using Fluid compute WebSockets.
 
 Room state is held in memory on the Function instance that accepted the connections. If Vercel scales to multiple instances, recycles an instance, or reaches the Function's maximum duration (300s on Hobby, up to 800s on Pro), connections close and the client reconnects via its resume token — but a reconnect landing on a different instance will not find the old room. Keep games short and on a single instance, or back room state with an external store for multi-instance reliability.
 

@@ -1,9 +1,9 @@
 import { createServer } from 'node:http';
 import { WebSocketServer } from 'ws';
-import { GameServer } from '../packages/server/src/server';
+import { GameServer } from './server';
 
 const server = createServer((req, res) => {
-  if (req.url === '/health' || req.url === '/api/ws/health') {
+  if (req.url === '/health') {
     res.writeHead(200, { 'content-type': 'application/json' });
     res.end(JSON.stringify({ ok: true }));
     return;
