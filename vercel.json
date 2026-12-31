@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm install",
+  "buildCommand": "npm run build",
+  "outputDirectory": "packages/web/dist",
+  "rewrites": [
+    { "source": "/ws", "destination": "/api/ws" },
+    { "source": "/health", "destination": "/api/ws" }
+  ],
+  "functions": {
+    "api/ws.ts": {
+      "maxDuration": 300
+    }
+  }
+}

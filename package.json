@@ -9,8 +9,8 @@
   "scripts": {
     "dev": "concurrently -n server,web -c cyan,magenta \"npm run dev -w @where-wolf/server\" \"npm run dev -w @where-wolf/web\"",
     "build": "npm run build -w @where-wolf/shared && npm run build -w @where-wolf/server && npm run build -w @where-wolf/web",
-    "typecheck": "tsc --noEmit -p packages/shared && tsc --noEmit -p packages/server && tsc --noEmit -p packages/web",
-    "lint": "eslint packages",
+    "typecheck": "tsc --noEmit -p packages/shared && tsc --noEmit -p packages/server && tsc --noEmit -p packages/web && tsc --noEmit -p tsconfig.api.json",
+    "lint": "eslint packages api",
     "test": "vitest run",
     "test:watch": "vitest"
   },
