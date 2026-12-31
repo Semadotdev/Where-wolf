@@ -1,0 +1,25 @@
+{
+  "name": "where-wolf",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c cyan,magenta \"npm run dev -w @where-wolf/server\" \"npm run dev -w @where-wolf/web\"",
+    "build": "npm run build -w @where-wolf/shared && npm run build -w @where-wolf/server && npm run build -w @where-wolf/web",
+    "typecheck": "tsc --noEmit -p packages/shared && tsc --noEmit -p packages/server && tsc --noEmit -p packages/web",
+    "lint": "eslint packages",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "concurrently": "^9.1.2",
+    "eslint": "^9.17.0",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.19.0",
+    "vitest": "^3.0.5"
+  }
+}
